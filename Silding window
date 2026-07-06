@@ -1,0 +1,444 @@
+# Sliding Window Patterns Cheat Sheet
+
+## What is Sliding Window?
+
+Sliding Window is used when the problem involves:
+
+* Subarrays
+* Substrings
+* Contiguous elements
+* Longest / Shortest / Maximum / Minimum
+* Window Size K
+* At Most K / Exactly K conditions
+
+Time Complexity is usually **O(n)** because every element enters and leaves the window at most once.
+
+---
+
+# Pattern 1: Fixed Size Window
+
+## Recognition
+
+* Window size K is given.
+* Every window has exactly K elements.
+
+## Template
+
+```java
+int left = 0;
+int windowSum = 0;
+
+for(int right = 0; right < n; right++){
+
+    windowSum += nums[right];
+
+    if(right - left + 1 > k){
+        windowSum -= nums[left];
+        left++;
+    }
+
+    if(right - left + 1 == k){
+        // process answer
+    }
+}
+```
+
+## Problems
+
+* Maximum Sum Subarray of Size K
+* Maximum Average Subarray I
+* Number of Subarrays of Size K
+* Find All Anagrams in String
+
+---
+
+# Pattern 2: Variable Size Window
+
+## Recognition
+
+* Longest Subarray
+* Shortest Subarray
+* Condition changes dynamically
+
+## Template
+
+```java
+int left = 0;
+
+for(int right = 0; right < n; right++){
+
+    // expand window
+
+    while(window invalid){
+        left++;
+    }
+
+    // update answer
+}
+```
+
+## Problems
+
+* Longest Substring Without Repeating Characters
+* Fruits Into Baskets
+* Longest Repeating Character Replacement
+
+---
+
+# Pattern 3: Longest Valid Window
+
+## Recognition
+
+Find maximum length satisfying a condition.
+
+## Template
+
+```java
+for(int right = 0; right < n; right++){
+
+    add current element;
+
+    while(window invalid){
+        remove left;
+        left++;
+    }
+
+    ans = Math.max(ans, right-left+1);
+}
+```
+
+## Problems
+
+* Longest Substring Without Repeating Characters
+* Max Consecutive Ones III
+* Fruits Into Baskets
+
+---
+
+# Pattern 4: Minimum Window
+
+## Recognition
+
+Find smallest window satisfying a condition.
+
+## Template
+
+```java
+for(int right = 0; right < n; right++){
+
+    add current element;
+
+    while(window valid){
+
+        ans = Math.min(ans, right-left+1);
+
+        remove left;
+        left++;
+    }
+}
+```
+
+## Problems
+
+* Minimum Window Substring
+* Minimum Size Subarray Sum
+
+---
+
+# Pattern 5: At Most K
+
+## Recognition
+
+* At most K distinct
+* At most K odd numbers
+* At most K zeros
+
+## Template
+
+```java
+for(int right = 0; right < n; right++){
+
+    add element;
+
+    while(count > k){
+        remove left;
+        left++;
+    }
+
+    ans += right-left+1;
+}
+```
+
+## Problems
+
+* At Most K Distinct Characters
+* Count Subarrays With At Most K Odds
+
+---
+
+# Pattern 6: Exactly K
+
+## Recognition
+
+Question contains:
+
+* Exactly K Distinct
+* Exactly K Odds
+* Exactly K Zeros
+
+## Formula
+
+```text
+Exactly(K)
+=
+AtMost(K)
+-
+AtMost(K-1)
+```
+
+## Problems
+
+* Subarrays With K Different Integers
+* Count Nice Subarrays
+
+---
+
+# Pattern 7: Frequency Map Window
+
+## Recognition
+
+Characters matter.
+
+Need frequencies.
+
+## Data Structure
+
+```java
+HashMap<Character,Integer>
+```
+
+or
+
+```java
+int freq[] = new int[26];
+```
+
+## Problems
+
+* Find All Anagrams
+* Permutation in String
+* Minimum Window Substring
+
+---
+
+# Pattern 8: Sliding Window + Set
+
+## Recognition
+
+Need uniqueness.
+
+## Template
+
+
+HashSet<Character> set = new HashSet<>();
+
+while(set.contains(s.charAt(right))){
+    set.remove(s.charAt(left));
+    left++;
+}
+
+set.add(s.charAt(right));
+```
+
+## Problems
+
+* Longest Substring Without Repeating Characters
+
+---
+
+# Pattern 9: Sliding Window + HashMap
+
+## Recognition
+
+Need counts of elements.
+
+## Template
+
+```java
+map.put(x, map.getOrDefault(x,0)+1);
+
+while(condition){
+    map.put(y,map.get(y)-1);
+
+    if(map.get(y)==0)
+        map.remove(y);
+
+    left++;
+}
+```
+
+## Problems
+
+* Fruits Into Baskets
+* K Distinct Characters
+
+---
+
+# Pattern 10: Sliding Window + Deque
+
+## Recognition
+
+Maximum/Minimum in every window.
+
+## Data Structure
+
+```java
+Deque<Integer> dq = new LinkedList<>();
+```
+
+## Template
+
+```java
+while(!dq.isEmpty() &&
+      nums[dq.peekLast()] <= nums[i]){
+    dq.pollLast();
+}
+
+dq.offerLast(i);
+
+while(!dq.isEmpty() &&
+      dq.peekFirst() <= i-k){
+    dq.pollFirst();
+}
+```
+
+## Problems
+
+* Sliding Window Maximum
+* Sliding Window Minimum
+
+---
+
+# Pattern 11: Sliding Window + Monotonic Queue
+
+## Recognition
+
+Need window max/min repeatedly.
+
+## Problems
+
+* Sliding Window Maximum
+* Constrained Subsequence Sum
+
+---
+
+# Pattern 12: Sliding Window + Running Sum
+
+## Recognition
+
+Subarray Sum
+Average
+Window Total
+
+## Template
+
+```java
+sum += nums[right];
+
+while(condition){
+    sum -= nums[left];
+    left++;
+}
+```
+
+## Problems
+
+* Maximum Average Subarray
+* Minimum Size Subarray Sum
+
+---
+
+# Pattern 13: Binary Array Window
+
+## Recognition
+
+Array contains only 0 and 1.
+
+## Problems
+
+* Max Consecutive Ones III
+* Longest Subarray of 1's After Deleting One Element
+
+---
+
+# Pattern 14: Character Replacement Window
+
+## Recognition
+
+Replace at most K characters.
+
+## Formula
+
+```text
+Window Length - Max Frequency <= K
+```
+
+## Problem
+
+* Longest Repeating Character Replacement
+
+---
+
+# Pattern 15: Permutation / Anagram Window
+
+## Recognition
+
+Need exact frequency match.
+
+## Problems
+
+* Permutation in String
+* Find All Anagrams in a String
+
+---
+
+# Sliding Window Master Decision Tree
+
+Question contains:
+
+* Window Size K → Fixed Window
+* Longest → Longest Valid Window
+* Smallest → Minimum Window
+* At Most K → At Most Pattern
+* Exactly K → AtMost(K)-AtMost(K-1)
+* Distinct Characters → HashMap
+* Unique Characters → HashSet
+* Maximum/Minimum Every Window → Deque
+* Frequency Matching → Anagram Pattern
+* Binary Array → Binary Window Pattern
+
+---
+
+# Must Solve LeetCode Problems
+
+Easy
+
+* 643 Maximum Average Subarray I
+* 485 Max Consecutive Ones
+
+Medium
+
+* 3 Longest Substring Without Repeating Characters
+* 209 Minimum Size Subarray Sum
+* 904 Fruits Into Baskets
+* 424 Longest Repeating Character Replacement
+* 567 Permutation in String
+* 438 Find All Anagrams in a String
+* 239 Sliding Window Maximum
+
+Hard
+
+* 76 Minimum Window Substring
+* 992 Subarrays With K Different Integers
+
+If you master these 10 problems, you can solve most Sliding Window interview questions.
